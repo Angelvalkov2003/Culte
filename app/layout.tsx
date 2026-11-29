@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Onest } from "next/font/google";
+import { preconnect } from "react-dom";
 import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
@@ -40,6 +41,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Снимките на продуктите са в Cloudinary — връзката (DNS + TLS) се отваря веднага, не чак при първата снимка
+  preconnect("https://res.cloudinary.com", { crossOrigin: "anonymous" });
   return (
     <html lang="bg" data-scroll-behavior="smooth" className={`${cormorant.variable} ${onest.variable}`}>
       <body className="min-h-dvh">{children}</body>
