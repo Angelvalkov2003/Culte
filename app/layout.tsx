@@ -42,7 +42,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Снимките на продуктите са в Cloudinary — връзката (DNS + TLS) се отваря веднага, не чак при първата снимка
-  preconnect("https://res.cloudinary.com", { crossOrigin: "anonymous" });
+  // Без crossOrigin: <img> се тегли без CORS, а браузърът не ползва CORS-връзка за него
+  preconnect("https://res.cloudinary.com");
   return (
     <html lang="bg" data-scroll-behavior="smooth" className={`${cormorant.variable} ${onest.variable}`}>
       <body className="min-h-dvh">{children}</body>
