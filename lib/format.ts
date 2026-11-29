@@ -8,6 +8,14 @@ export function formatEUR(value: number | string): string {
   return eur.format(Number(value));
 }
 
+/** Стара цена само ако е реално по-висока от текущата; иначе null (няма намаление). */
+export function saleOf(p: { price: number | string; compare_at_price?: number | string | null }): { was: number; percent: number } | null {
+  const price = Number(p.price);
+  const was = p.compare_at_price == null ? NaN : Number(p.compare_at_price);
+  if (!Number.isFinite(was) || was <= price || price < 0) return null;
+  return { was, percent: Math.round((1 - price / was) * 100) };
+}
+
 export function formatRange(from: number | string, to: number | string): string {
   return Number(from) === Number(to) ? formatEUR(from) : `${formatEUR(from)} – ${formatEUR(to)}`;
 }

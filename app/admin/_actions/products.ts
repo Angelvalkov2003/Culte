@@ -41,6 +41,7 @@ const productSchema = z.object({
   category_id: z.string().optional().default(""),
   description: f.text(4000),
   price: f.money("Цена"),
+  compare_at_price: f.optMoney(),
   stock: f.int("Бройки"),
   sort_order: f.int("Ред", -100000),
   is_active: f.bool(),
@@ -56,6 +57,8 @@ export const saveProduct = adminAction(productSchema, async (d) => {
     category_id: z.uuid().safeParse(d.category_id).success ? d.category_id : null,
     description: d.description,
     price: d.price,
+    // Стара цена има смисъл само ако е по-висока — иначе я изчистваме
+    compare_at_price: d.compare_at_price != null && d.compare_at_price > d.price ? d.compare_at_price : null,
     stock: d.stock,
     sort_order: d.sort_order,
     is_active: d.is_active,

@@ -131,6 +131,8 @@ export interface Product {
   slug: string;
   description: string;
   price: number;
+  /** Стара цена при намаление (зачертана); null = без намаление */
+  compare_at_price: number | null;
   stock: number;
   is_active: boolean;
   image_public_id: string | null;

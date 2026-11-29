@@ -44,6 +44,9 @@ export function ProductForm({
           <Field label="Цена, €" htmlFor="price">
             <Input id="price" name="price" type="number" step="0.01" min="0" defaultValue={product?.price ?? ""} required />
           </Field>
+          <Field label="Стара цена, €" htmlFor="compare_at_price" hint="По желание — при намаление. Показва се зачертана, ако е по-висока от цената.">
+            <Input id="compare_at_price" name="compare_at_price" type="number" step="0.01" min="0" defaultValue={product?.compare_at_price ?? ""} />
+          </Field>
           <Field label="Бройки" htmlFor="stock">
             <Input id="stock" name="stock" type="number" step="1" min="0" defaultValue={product?.stock ?? 0} required />
           </Field>

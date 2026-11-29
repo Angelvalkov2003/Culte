@@ -214,6 +214,8 @@ create table products (
   slug             text not null unique,
   description      text not null default '',
   price            numeric(10,2) not null check (price >= 0),
+  -- Стара цена при намаление (показва се зачертана); null = без намаление
+  compare_at_price numeric(10,2) check (compare_at_price is null or compare_at_price >= 0),
   stock            integer not null default 0 check (stock >= 0),
   is_active        boolean not null default true,
   image_public_id  text,
@@ -621,54 +623,24 @@ from (values
 ) as v(size, grp, name, description, includes, breeds, dmin, dmax, pfrom, pto, deposit, is_addon, addon_allowed, is_active, sort_order);
 
 insert into categories (name, slug, description, sort_order) values
-  ('Шампоани',         'shampoani',        'Нежно почистване, подбрано според типа козина.',          10),
-  ('Балсами и маски',  'balsami-i-maski',  'Мекота, блясък и лесно разресване.',                      20),
-  ('Парфюми',          'parfyumi',         'Лек, деликатен аромат след къпане.',                      30),
-  ('Лапи, уши и очи',  'lapi-ushi-ochi',   'Ежедневна грижа за чувствителните места.',                40),
-  ('Четки и гребени',  'chetki-i-grebeni', 'Инструменти, с които работим и в салона.',                50),
-  ('Комплекти',        'komplekti',        'Подбрани комбинации за път и за подарък.',                60);
+  ('Шампоани и балсами', 'shampoani-i-balsami', 'Нежно почистване и лесно разресване.',      10),
+  ('Парфюми',            'parfyumi',            'Лек, деликатен аромат след къпане.',        20),
+  ('Четки и сликери',    'chetki-i-slikeri',    'Инструменти, с които работим и в салона.',  30);
 
-insert into products (category_id, name, slug, description, price, stock, is_active, sort_order)
-select c.id, p.name, p.slug, p.description, p.price, p.stock, p.is_active, p.sort_order
+-- Снимките са в Cloudinary (culte/products/...). Производител по подразбиране = търговецът от настройките.
+insert into products (category_id, name, slug, description, safety_info, price, compare_at_price, stock, is_active, image_public_id, sort_order)
+select c.id, p.name, p.slug, p.description, p.safety_info, p.price, p.compare_at_price, p.stock, true, p.image_public_id, p.sort_order
 from (values
-  ('shampoani',        'Шампоан за чувствителна кожа „Овес и лайка“ 250 мл', 'shampoan-oves-i-laika',
-   'Мек шампоан с екстракт от овес и лайка за кучета с чувствителна кожа. Пени се леко, отмива се лесно и оставя козината мека и чиста.', 14.90, 20, true, 10),
-  ('shampoani',        'Шампоан за светла козина 250 мл',                     'shampoan-svetla-kozina',
-   'Създаден за бяла и светла козина. Помага за по-свеж, изчистен цвят и естествен блясък без да изсушава.', 15.90, 12, true, 20),
-  ('shampoani',        'Нежен шампоан за кученца 200 мл',                     'shampoan-kuchentsa',
-   'Деликатна формула за първите къпания. Лек аромат и мека пяна, подходяща за малки и неспокойни кученца.', 12.90, 15, true, 30),
-  ('balsami-i-maski',  'Балсам за лесно разресване 200 мл',                   'balsam-razresvane',
-   'Изглажда косъма и намалява заплитането след къпане. Четката минава по-леко, а козината остава мека.', 13.90, 18, true, 40),
-  ('balsami-i-maski',  'Подхранваща маска за суха козина 200 мл',             'maska-suha-kozina',
-   'Богата маска за суха и изтощена козина. Нанесете след шампоан, оставете за няколко минути и изплакнете.', 17.90, 8, true, 50),
-  ('balsami-i-maski',  'Спрей против сплъстяване 150 мл',                     'sprei-protiv-splastyavane',
-   'Лек спрей без изплакване, който помага при разплитане на възли между къпанията.', 11.90, 25, true, 60),
-  ('parfyumi',         'Парфюм „Ванилия и сандал“ 50 мл',                     'parfyum-vaniliya-sandal',
-   'Топъл, мек аромат с нотки на ванилия и сандалово дърво. Няколко пръскания върху козината са достатъчни.', 16.90, 10, true, 70),
-  ('parfyumi',         'Парфюм „Свеж памук“ 50 мл',                           'parfyum-svezh-pamuk',
-   'Чист и лек аромат на прясно изпрано бельо. Подходящ за след къпане или между две посещения в салона.', 16.90, 3, true, 80),
-  ('lapi-ushi-ochi',   'Балсам за лапи и муцуна 50 мл',                       'balsam-lapi-mutsuna',
-   'Плътен балсам с натурални масла за грапави възглавнички и суха муцуна. Попива бързо.', 9.90, 30, true, 90),
-  ('lapi-ushi-ochi',   'Почистващ лосион за уши 100 мл',                      'losion-ushi',
-   'Нежен лосион за редовно почистване на външната част на ухото. Използвайте с памучен тампон.', 10.90, 14, true, 100),
-  ('lapi-ushi-ochi',   'Почистващи кърпички за очи, 50 бр.',                  'karpichki-ochi',
-   'Овлажнени кърпички за ежедневно почистване около очите. Удобни у дома и на път.', 7.90, 40, true, 110),
-  ('chetki-i-grebeni', 'Четка с естествен косъм',                             'chetka-estestven-kosam',
-   'Разпределя естествените масла по козината и придава блясък. Подходяща за къса и средна козина.', 19.90, 6, true, 120),
-  ('chetki-i-grebeni', 'Метален гребен с въртящи се зъбци',                   'metalen-greben',
-   'Въртящите се зъбци разплитат по-нежно и не дърпат косъма. Подходящ за довършване след четка.', 12.90, 0, true, 130),
-  ('komplekti',        'Комплект за пътуване, 3 мини продукта',               'komplekt-patuvane',
-   'Мини шампоан, балсам и парфюм в удобна чантичка за път.', 24.90, 5, false, 140)
-) as p(cat, name, slug, description, price, stock, is_active, sort_order)
+  ('shampoani-i-balsami', 'Балсам без отмиване и спрей за разресване 2in1 250 мл', 'balsam-sprei-razresvane-2in1',
+   'Симбиотичен балсам-спрей 2 в 1 за лесно разресване без отмиване. Обогатен с алое вера и пробиотични бактерии, той улеснява разплитането на възлите и осигурява нежна грижа за козината. Практична формула за лесно разресване и красива, добре поддържана козина. Без сулфати и парабени.',
+   'Разклатете продукта и напръскайте върху суха или влажна козина (от 10–15 см), като избягвате зоните около очите и устата. Разнесете добре с ръка или с гребен.',
+   15.99, 19.20, 20, 'culte/products/balsam-2in1-razresvane', 10),
+  ('chetki-i-slikeri', 'Гребен за лесно разресване и разплитане', 'greben-razresvane-razplitane',
+   E'Метален гребен, подходящ за всички видове козина. С равномерни по дължина зъби, подходящи за лесно разресване, разтваряне на козината, премахване на заплитания и мъртъв подкосъм.\n\nГребенът има по-широка и по-тясна част според нуждите.',
+   'Използвайте внимателно, без натиск върху кожата. Не оставяйте кучето без надзор с инструмента. Да се съхранява на място, недостъпно за деца.',
+   13.99, 15.99, 20, 'culte/products/greben-razresvane', 20)
+) as p(cat, name, slug, description, safety_info, price, compare_at_price, stock, image_public_id, sort_order)
 join categories c on c.slug = p.cat;
-
--- Информация за безопасност (GPSR). Производител по подразбиране = търговецът от настройките.
-update products set safety_info =
-  'Само за външна употреба при кучета. Да се избягва контакт с очите; при контакт изплакнете обилно с вода. При раздразнение спрете употребата. Да се съхранява на място, недостъпно за деца, при стайна температура.'
- where slug <> 'chetka-estestven-kosam' and slug <> 'metalen-greben';
-update products set safety_info =
-  'Използвайте внимателно, без натиск върху кожата. Не оставяйте кучето без надзор с инструмента. Да се съхранява на място, недостъпно за деца.'
- where slug in ('chetka-estestven-kosam', 'metalen-greben');
 
 insert into shipping_methods (name, description, provider, delivery, price, free_over, sort_order) values
   ('Доставка до адрес',  'Куриер до посочен адрес, 1–3 работни дни.', 'manual', 'address', 6.90, 60.00, 10),

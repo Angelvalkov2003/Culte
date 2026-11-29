@@ -16,3 +16,6 @@ npm-debug.log*
 tests/screenshots
 __pycache__
 PROMPT.md
+
+.vercel
+.env*

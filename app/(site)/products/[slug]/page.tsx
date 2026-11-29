@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { getProductBySlug, getRelatedProducts } from "@/lib/shop/catalog";
 import { siteUrl } from "@/lib/env";
 import { companyInfo, getSettings } from "@/lib/settings";
-import { formatEUR } from "@/lib/format";
 import { ProductImage } from "@/components/site/product-image";
 import { ProductCard } from "@/components/site/product-card";
+import { ProductPrice } from "@/components/site/product-price";
 import { AddToCart } from "@/components/shop/add-to-cart";
 import { JsonLd, productJsonLd } from "@/components/site/json-ld";
 
@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Params) {
         </div>
         <div className="md:col-span-5 md:pt-6">
           <h1 className="animate-rise text-[clamp(2rem,4vw,3rem)]">{product.name}</h1>
-          <p className="mt-4 text-2xl tabular-nums">{formatEUR(product.price)}</p>
+          <ProductPrice product={product} size="lg" className="mt-4" />
           <p className={`mt-2 text-sm ${soldOut ? "text-danger" : "text-olive"}`}>
             {soldOut ? "Изчерпан" : product.stock <= 3 ? `Последни ${product.stock} бр.` : "В наличност"}
           </p>
@@ -78,12 +78,12 @@ export default async function ProductPage({ params }: Params) {
             <AddToCart productId={product.id} stock={product.stock} />
           </div>
           <div className="prose-culte mt-10 border-t border-line pt-6">
-            <p>{product.description}</p>
+            <p className="whitespace-pre-line">{product.description}</p>
           </div>
           {product.safety_info && (
             <details className="mt-6 border-t border-line pt-4 text-sm">
               <summary className="cursor-pointer font-medium">Безопасност и употреба</summary>
-              <p className="mt-2 leading-6 text-espresso-soft">{product.safety_info}</p>
+              <p className="mt-2 leading-6 whitespace-pre-line text-espresso-soft">{product.safety_info}</p>
             </details>
           )}
           <details className="mt-3 border-t border-line pt-4 text-sm">
