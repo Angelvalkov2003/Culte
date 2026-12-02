@@ -23,7 +23,7 @@ export const env = {
   contactEmail: () => read("CONTACT_EMAIL"),
   /** true → имейли и до клиентите (нужен е верифициран домейн в Resend). */
   emailToCustomers: () => read("EMAIL_TO_CUSTOMERS") === "true",
-  emailFrom: () => read("EMAIL_FROM") || "Culte <onboarding@resend.dev>",
+  emailFrom: () => read("EMAIL_FROM") || "Culte <hello@culte.eu>",
   adminPassword: () => required("ADMIN_PASSWORD"),
   adminSecret: () => required("ADMIN_SESSION_SECRET"),
   cloudinaryUrl: () => read("CLOUDINARY_URL"),

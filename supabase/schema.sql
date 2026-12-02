@@ -567,7 +567,7 @@ insert into settings (key, label, value) values
   ('company_eik',     'ЕИК',                            '"207604304"'),
   ('company_vat',     'ДДС номер (ако има)',            '""'),
   ('company_address', 'Седалище и адрес на управление', '""'),
-  ('company_email',   'Имейл за контакт',               '""'),
+  ('company_email',   'Имейл за контакт',               '"hello@culte.eu"'),
   ('vat_registered',  'Регистриран по ДДС',             'true');
 
 insert into business_hours (weekday, is_closed, open_time, close_time) values

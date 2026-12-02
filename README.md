@@ -28,7 +28,7 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook   # копирай�
    `checkout.session.async_payment_succeeded`. Signing secret → `STRIPE_WEBHOOK_SECRET` във Vercel. За live режим сменете
    и `STRIPE_SECRET_KEY` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` с live ключове.
 4. **Resend.** Domains → Add domain → добавете DNS записите → след верификация сменете
-   `EMAIL_FROM="Culte <hello@вашия-домейн>"`. Дотогава `onboarding@resend.dev` праща само до имейла на собственика на акаунта.
+   `EMAIL_FROM="Culte <hello@culte.eu>"`. До верификация на `culte.eu` в Resend ползвай временно `onboarding@resend.dev` (праща само до собственика).
 5. **Без cron** (безплатен Vercel план). Напомнянията за утрешните часове и GDPR почистването се пускат с бутона
    „Напомняния за утре и почистване“ на таблото в админа — веднъж дневно.
 6. Redeploy след промяна на env променливи.
