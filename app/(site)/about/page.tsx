@@ -11,12 +11,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const FACTS = [
-  ["1", "куче наведнъж", "Без бързане и без чакане в клетка."],
-  ["0", "минути в клетка", "Кучето е с нас през цялото време."],
-  ["100%", "изпробвано", "Всеки продукт в магазина първо е минал през салона."],
-] as const;
-
 const STORY = [
   "Казвам се Стефани Бучакова и вече повече от 5 години професионалният груминг е моя страст и призвание.",
   "През годините, прекарани сред безброй пухкави муцунки, разбрах, че грижата за животните е много повече от професия – тя е любов, търпение, отдаденост и внимание към всеки детайл.",
@@ -63,21 +57,6 @@ export default async function AboutPage() {
             />
           </div>
         </div>
-      </section>
-
-      {/* Три числа */}
-      <section aria-label="Накратко" className="pattern pattern-bones pattern-gold mt-20 bg-espresso py-16 text-cream md:mt-28 md:py-20">
-        <dl className="container-page grid gap-12 sm:grid-cols-3 sm:gap-8">
-          {FACTS.map(([num, label, text]) => (
-            <div key={label} data-reveal className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 border-t border-gold/40 pt-6 sm:block">
-              <dt className="contents sm:block">
-                <span className="row-span-2 block font-serif text-[3.4rem] leading-none text-gold lining-nums sm:text-[clamp(3.6rem,7vw,5.4rem)]">{num}</span>
-                <span className="block text-[11px] font-medium tracking-[0.28em] uppercase sm:mt-3">{label}</span>
-              </dt>
-              <dd className="col-start-2 mt-2 max-w-[30ch] text-[15px] leading-6 text-cream/65 sm:mt-3">{text}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* Как работим */}

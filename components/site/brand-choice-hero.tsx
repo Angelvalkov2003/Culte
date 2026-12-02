@@ -87,7 +87,6 @@ export function BrandChoiceHero({ address }: { address: string }) {
 
       {/* 01 — Culte, магазин */}
       <div className="choice-panel choice-panel-dark pattern pattern-scatter pattern-gold bg-espresso text-cream" data-state={stateOf("shop")} onClick={pick("shop", "/shop")}>
-        <span className="choice-index text-gold">01 — Магазин</span>
         <div className="choice-body">
           <div className="choice-parallax" style={{ "--depth": "-16px" } as React.CSSProperties}>
             <div className="choice-logo choice-glow">
@@ -132,7 +131,6 @@ export function BrandChoiceHero({ address }: { address: string }) {
         data-state={stateOf("grooming")}
         onClick={pick("grooming", "/booking")}
       >
-        <span className="choice-index text-terracotta">02 — Груминг</span>
         <div className="choice-body">
           <div className="choice-parallax" style={{ "--depth": "14px" } as React.CSSProperties}>
             <div className="choice-logo">
