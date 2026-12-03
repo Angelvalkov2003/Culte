@@ -105,11 +105,13 @@ export function MobileMenu({
                 return (
                   <li
                     key={item.href}
-                    className={cn("transition-[opacity,translate] duration-500 ease-out", open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0")}
+                    className={cn(
+                      "transition-[opacity,translate] duration-500 ease-out",
+                      open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0",
+                    )}
                     style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
                   >
                     <Link href={item.href} aria-current={active ? "page" : undefined} className="group flex items-baseline gap-3 py-2.5">
-                      <span className="w-6 font-sans text-xs text-espresso-soft tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                       <span
                         className={cn(
                           "font-serif text-[2.1rem] leading-none transition-colors",
