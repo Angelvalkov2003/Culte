@@ -1,10 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getBusinessHours, getSettings, groupHours, listBG } from "@/lib/settings";
 import { getCategories, getProducts } from "@/lib/shop/catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/product-card";
 import { JsonLd, localBusinessJsonLd } from "@/components/site/json-ld";
-import { PopOut } from "@/components/site/dog-figure";
 import { BrandChoiceHero } from "@/components/site/brand-choice-hero";
 import { cn } from "@/lib/format";
 
@@ -66,19 +66,62 @@ export default async function HomePage() {
         <ol className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6">
           {(
             [
-              ["peach", "sand-deep", "Нокти, уши и очи", "Започваме с изрязване на ноктите и почистване на ушите и очите."],
-              ["puppy", "sand", "Баня", "Спа баня с подходящи продукти според типа козина."],
-              ["shihtzu", "sand-deep", "Подсушаване", "Подсушаване и внимателно разресване на козината."],
-              ["yorkieScissors", "sand", "Подстригване", "По стандарта на породата или по желание на клиента."],
+              {
+                src: "/spa-pics/nokti-ushi.webp",
+                w: 390,
+                h: 258,
+                alt: "Изрязване на козина около ушите на куче",
+                title: "Нокти, уши и очи",
+                text: "Започваме с изрязване на ноктите и почистване на ушите и очите.",
+                focus: "object-[center_35%]",
+              },
+              {
+                src: "/spa-pics/banq.jpg",
+                w: 728,
+                h: 408,
+                alt: "Куче на спа баня с пяна",
+                title: "Баня",
+                text: "Спа баня с подходящи продукти според типа козина.",
+                focus: "object-[center_40%]",
+              },
+              {
+                src: "/spa-pics/podsushavane.jpeg",
+                w: 2122,
+                h: 1412,
+                alt: "Куче след баня с хавлиена кърпа",
+                title: "Подсушаване",
+                text: "Подсушаване и внимателно разресване на козината.",
+                focus: "object-center",
+              },
+              {
+                src: "/spa-pics/podstrigvane.jpg",
+                w: 1049,
+                h: 700,
+                alt: "Подстригване и разресване на куче",
+                title: "Подстригване",
+                text: "По стандарта на породата или по желание на клиента.",
+                focus: "object-[center_45%]",
+              },
             ] as const
-          ).map(([dog, tone, title, text], i) => (
-            <li key={title} data-reveal className={cn("group", i % 2 === 1 && "lg:mt-12")}>
-              <PopOut dog={dog} tone={tone} sizes="(min-width: 1024px) 280px, 45vw" />
-              <div className="mt-5 flex items-baseline gap-3 border-t border-line pt-4">
-                <span className="font-serif text-xl text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-sans text-base font-semibold">{title}</h3>
+          ).map((step, i) => (
+            <li key={step.title} data-reveal className={cn("group", i % 2 === 1 && "lg:mt-12")}>
+              <figure className="relative aspect-[4/3] overflow-hidden rounded-lg bg-sand">
+                <Image
+                  src={step.src}
+                  alt={step.alt}
+                  width={step.w}
+                  height={step.h}
+                  sizes="(min-width: 1024px) 280px, 45vw"
+                  className={cn(
+                    "h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]",
+                    step.focus,
+                  )}
+                />
+              </figure>
+              <div className="mt-5 border-t border-line pt-4">
+                <h3 className="font-sans text-base font-semibold">{step.title}</h3>
               </div>
-              <p className="mt-1.5 text-[15px] leading-6 text-espresso-soft">{text}</p>
+              <p className="mt-1.5 text-[15px] leading-6 text-espresso-soft">{step.text}</p>
             </li>
           ))}
         </ol>
