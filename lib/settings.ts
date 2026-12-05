@@ -62,7 +62,7 @@ export function companyInfo(s: SiteSettings) {
     eik: v(s.company_eik, "ЕИК"),
     vat: s.company_vat?.trim() || "",
     address: v(s.company_address, "Седалище и адрес на управление"),
-    email: v(s.company_email, "имейл за контакт"),
+    email: s.company_email?.trim() || process.env.CONTACT_EMAIL?.trim() || "[имейл за контакт]",
     phone: s.phone,
     salon: s.address,
     vatRegistered: s.vat_registered !== false,

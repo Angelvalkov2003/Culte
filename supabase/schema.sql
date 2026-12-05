@@ -549,7 +549,7 @@ insert into settings (key, label, value) values
   ('company_eik',     'ЕИК',                            '"207604304"'),
   ('company_vat',     'ДДС номер (ако има)',            '""'),
   ('company_address', 'Седалище и адрес на управление', '""'),
-  ('company_email',   'Имейл за контакт',               '"hello@culte.eu"'),
+  ('company_email',   'Имейл за контакт',               '"peisi.15@abv.bg"'),
   ('vat_registered',  'Регистриран по ДДС',             'true');
 
 insert into business_hours (weekday, is_closed, open_time, close_time) values
@@ -940,4 +940,15 @@ insert into settings (key, label, value) values
   ('company_eik',    'ЕИК',                       '"207604304"'),
   ('company_vat',    'ДДС номер (ако има)',       '""'),
   ('vat_registered', 'Регистриран по ДДС',        'false')
+on conflict (key) do update set value = excluded.value;
+
+
+-- ===== supabase/migrations/2026-12-05_company_contact.sql =====
+-- =====================================================================
+-- 2026-12-05 — Данни за контакт на търговеца (без имейл на домейна)
+-- Безопасно за live базата: само обновява две настройки.
+-- =====================================================================
+insert into settings (key, label, value) values
+  ('company_address', 'Седалище и адрес на управление', '"гр. Хасково 6303, ул. Тимок 62"'),
+  ('company_email',   'Имейл за контакт',               '"peisi.15@abv.bg"')
 on conflict (key) do update set value = excluded.value;
