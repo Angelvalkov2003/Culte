@@ -21,7 +21,7 @@ const onest = Onest({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Culte — груминг салон и козметика за животни в Пловдив",
+    default: "Culte — груминг салон и козметика за животни",
     template: "%s | Culte",
   },
   description:
