@@ -10,7 +10,7 @@ import { cn } from "@/lib/format";
 const GROUPS = [
   { title: "Салон", items: [["/admin", "Табло"], ["/admin/calendar", "Календар"], ["/admin/bookings", "Резервации"], ["/admin/services", "Услуги"], ["/admin/hours", "Работно време"], ["/admin/blocked", "Блокирани периоди"]] },
   { title: "Магазин", items: [["/admin/orders", "Поръчки"], ["/admin/products", "Продукти"], ["/admin/categories", "Категории"], ["/admin/shipping", "Доставка"], ["/admin/withdrawals", "Откази"]] },
-  { title: "Общи", items: [["/admin/settings", "Настройки"]] },
+  { title: "Общи", items: [["/admin/nap", "НАП отчет"], ["/admin/settings", "Настройки"]] },
 ] satisfies { title: string; items: [href: string, label: string][] }[];
 
 const isActive = (path: string, href: string) => (href === "/admin" ? path === "/admin" : path.startsWith(href));

@@ -26,6 +26,7 @@ export interface SiteSettings {
   company_address: string;
   company_email: string;
   vat_registered: boolean;
+  nap_eshop_number: string;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -49,7 +50,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   company_vat: "",
   company_address: "",
   company_email: "",
-  vat_registered: true,
+  vat_registered: false,
+  nap_eshop_number: "",
 };
 
 /** Данни за търговеца с видим маркер, ако още не са попълнени в админ панела. */

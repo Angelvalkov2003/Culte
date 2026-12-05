@@ -113,10 +113,12 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
             )
           )}
 
-          <ActionForm action={deleteBooking} confirm="Изтриване завинаги? Това не може да се отмени.">
-            <input type="hidden" name="id" value={b.id} />
-            <SubmitButton variant="ghost" className="text-danger">Изтрий записа</SubmitButton>
-          </ActionForm>
+          {!b.deposit_paid && !b.stripe_payment_intent_id && (
+            <ActionForm action={deleteBooking} confirm="Изтриване завинаги? Това не може да се отмени.">
+              <input type="hidden" name="id" value={b.id} />
+              <SubmitButton variant="ghost" className="text-danger">Изтрий записа</SubmitButton>
+            </ActionForm>
+          )}
         </div>
       </div>
     </>

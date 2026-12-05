@@ -41,6 +41,11 @@ export function BookingConfirmedEmail({ booking }: { booking: B }) {
       <Rows rows={details(booking)} />
       <Items items={services(booking)} />
       <Rows rows={money(booking)} />
+      {booking.deposit_paid && (
+        <P>
+          <Link href={`${emailSite}/document/booking/${booking.id}`}>Документ за регистриране на продажбата (капаро)</Link>
+        </P>
+      )}
       <P>
         Окончателната цена зависи от състоянието на козината и се уточнява на място. Можете да откажете резервацията
         по всяко време преди часа и да получите капарото обратно — на 0878 817 088 или онлайн:{" "}

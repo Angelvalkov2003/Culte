@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getOrder } from "@/lib/shop/orders";
+import { docNumber, documentPath, findDocument } from "@/lib/sales/documents";
 import { formatEUR } from "@/lib/format";
 import { formatDateTime } from "@/lib/time";
 import { DELIVERY_LABEL, ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus } from "@/lib/types";
@@ -20,6 +21,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   if (!z.uuid().safeParse(id).success) notFound();
   const o = await getOrder(id);
   if (!o) notFound();
+  const saleDoc = await findDocument("order", o.id);
 
   return (
     <>
@@ -45,6 +47,24 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               Наличностите {o.stock_deducted ? "са намалени" : "не са намалени"} за тази поръчка.
               {o.stripe_payment_intent_id && ` Stripe: ${o.stripe_payment_intent_id}`}
             </p>
+          </Panel>
+
+          <Panel title="Документ за продажба">
+            {saleDoc ? (
+              <p className="text-sm">
+                № {docNumber(saleDoc.number)} ·{" "}
+                <Link href={documentPath("order", o.id)} target="_blank" className="text-terracotta underline underline-offset-4">
+                  Отвори / принтирай
+                </Link>
+                {o.payment_method === "cod" && " — принтирайте го и го сложете в пратката."}
+              </p>
+            ) : (
+              <p className="text-sm text-espresso-soft">
+                {o.payment_method === "cod"
+                  ? "Издава се автоматично при статус „Изпратена“ — принтира се и се слага в пратката."
+                  : "Издава се автоматично при плащането с карта."}
+              </p>
+            )}
           </Panel>
 
           <ShippingPanel o={o} />

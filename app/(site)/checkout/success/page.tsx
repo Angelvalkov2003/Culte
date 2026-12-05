@@ -8,6 +8,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { ClearCart } from "@/components/shop/clear-cart";
 import { AutoRefresh } from "@/components/site/auto-refresh";
 import { DogCutout } from "@/components/site/dog-figure";
+import { SaleDocument } from "@/components/site/sale-document";
+import { documentPath, loadDocumentView } from "@/lib/sales/documents";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Поръчката е приета", robots: { index: false } };
@@ -53,6 +55,8 @@ export default async function CheckoutSuccess({
     );
   }
 
+  const doc = order.paid_at ? await loadDocumentView("order", order.id).catch(() => null) : null;
+
   return (
     <Shell title={`Благодарим! Поръчка № ${order.number} е приета`}>
       {(paid || order.payment_method === "cod") && <ClearCart />}
@@ -74,6 +78,10 @@ export default async function CheckoutSuccess({
         <dt className="text-espresso-soft">Общо</dt>
         <dd className="text-right tabular-nums">{formatEUR(order.total)}</dd>
       </dl>
+      {doc && <SaleDocument v={doc} link={documentPath("order", order.id)} />}
+      {order.payment_method === "cod" && (
+        <p>Документът за продажбата ще бъде приложен в пратката.</p>
+      )}
     </Shell>
   );
 }

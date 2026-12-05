@@ -33,6 +33,7 @@ export default async function SettingsPage() {
             {text("company_vat", "ДДС номер", "напр. BG123456789; празно, ако няма")}
             <div className="sm:col-span-2">{text("company_address", "Седалище и адрес на управление")}</div>
             {text("company_email", "Имейл за контакт с клиенти", undefined, "email")}
+            {text("nap_eshop_number", "Уникален номер на е-магазина (НАП)", "дава се от НАП след уведомлението — влиза в QR кода")}
             <label className="flex items-center gap-3 self-end pb-3 text-[15px]">
               <input type="checkbox" name="vat_registered" defaultChecked={v.vat_registered !== false} className="size-4 accent-terracotta" />
               Регистриран по ДДС (цените са с ДДС)

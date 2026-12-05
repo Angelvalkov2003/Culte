@@ -16,7 +16,7 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook   # копирай�
 
 ## Деплой във Vercel
 
-1. **Supabase.** Създайте проект → SQL Editor → изпълнете целия `supabase/schema.sql` наведнъж. Файлът първо изтрива всичко от сайта и създава базата наново (таблици, RLS, функции, seed) — при промяна по схемата се пуска отново целият.
+1. **Supabase.** Създайте проект → SQL Editor → само за НОВ празен проект изпълнете целия `supabase/schema.sql` (таблици, RLS, функции, seed). Live базата не се трие: промени по нея се пускат като отделни файлове от `supabase/migrations/` по реда на датите.
    От Project Settings → API вземете URL, publishable (или anon) ключа и service role ключа.
 2. **Vercel.** Import на GitHub репото → Framework: Next.js. В Settings → Environment Variables добавете всички имена от
    `.env.example`:

@@ -29,6 +29,7 @@ const schema = z.object({
   company_address: f.text(300),
   company_email: z.union([z.literal(""), z.email("Невалиден имейл на търговеца.")]).default(""),
   vat_registered: f.bool(),
+  nap_eshop_number: z.string().trim().max(10, "Номерът от НАП е до 10 знака.").default(""),
 });
 
 export const saveSettings = adminAction(schema, async (d) => {

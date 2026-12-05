@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/lib/supabase/admin";
-import { getOrder, changeOrderStatus } from "@/lib/shop/orders";
+import { getOrder, changeOrderStatus, issueCodDocument } from "@/lib/shop/orders";
 import { createShipment, normalizePhone, speedyConfigured, statusFromTrack, track, SpeedyError, type SpeedyMethod } from "@/lib/shipping/speedy";
 import type { Order } from "@/lib/types";
 
@@ -55,6 +55,7 @@ export async function createSpeedyShipmentForOrder(orderId: string): Promise<{ s
     .eq("id", o.id)
     .is("speedy_shipment_id", null);
   if (error) throw new Error(`Товарителница ${r.shipmentId} е създадена, но не е записана: ${error.message}`);
+  await issueCodDocument(o.id);
   return { shipmentId: r.shipmentId, parcelId: r.parcelId };
 }
 

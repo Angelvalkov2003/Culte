@@ -6,6 +6,8 @@ import { formatLongDate, formatTime } from "@/lib/time";
 import { ButtonLink } from "@/components/ui/button";
 import { AutoRefresh } from "@/components/site/auto-refresh";
 import { DogCutout } from "@/components/site/dog-figure";
+import { SaleDocument } from "@/components/site/sale-document";
+import { documentPath, loadDocumentView } from "@/lib/sales/documents";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Часът е запазен", robots: { index: false } };
@@ -51,6 +53,8 @@ export default async function BookingSuccess({ searchParams }: { searchParams: P
     );
   }
 
+  const doc = await loadDocumentView("booking", booking.id).catch(() => null);
+
   return (
     <Shell title={`Часът ви е потвърден (№ ${booking.number})`}>
       <p>
@@ -69,6 +73,7 @@ export default async function BookingSuccess({ searchParams }: { searchParams: P
           )}
         </dd>
       </dl>
+      {doc && <SaleDocument v={doc} link={documentPath("booking", booking.id)} />}
     </Shell>
   );
 }

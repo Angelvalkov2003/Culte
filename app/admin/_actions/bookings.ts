@@ -118,9 +118,10 @@ export const cancelBookingAction = adminAction(
 
 export const deleteBooking = adminAction(z.object({ id: f.uuid() }), async ({ id }) => {
   const b = await getBooking(id);
-  if (b && ["pending_payment", "confirmed"].includes(b.status) && b.deposit_paid && !b.refund_id) {
-    throw new Error("Има платено капаро — първо откажете резервацията (с или без връщане).");
+  if (b && (b.deposit_paid || b.stripe_payment_intent_id)) {
+    throw new Error("Резервация с платено капаро не се трие (данни за продажба) — откажете я (с или без връщане).");
   }
-  await db().from("bookings").delete().eq("id", id);
+  const { error } = await db().from("bookings").delete().eq("id", id);
+  if (error) throw new Error(error.message);
   redirect("/admin/bookings");
 });

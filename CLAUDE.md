@@ -19,7 +19,7 @@ Next.js 16 (App Router, TS, Server Actions) · Tailwind 4 · Supabase · Stripe 
 - Без cron (безплатен Vercel): напомняния за утре + `cleanup_stale_data()` + изтекли резервации = бутон на таблото в админа (`lib/maintenance.tsx`). BoxNow безплатна до 31.01.2027 (`lib/shipping/boxnow-promo.ts`), банерът и цената 0 изчезват сами по дата
 - `emails/` — React Email шаблони; `lib/email.ts` праща през Resend
 - Правно: `/withdrawal` (функция за отказ, табл. `withdrawal_requests`), данни за търговеца в `settings.company_*` → `companyInfo()`; GPSR полета `products.manufacturer/safety_info`; `cleanup_stale_data()` (GDPR)
-- `supabase/schema.sql` — ЕДИНСТВЕН финален SQL: най-горе трие цялата база (таблици/функции/типове) и я създава наново със seed. Без отделни миграции — всяка промяна по схемата се прави в този файл и той се пуска целият отново (данните се губят). Пуска се ръчно (агентът НЕ изпълнява SQL)
+- База: сайтът е LIVE — данните НЕ се трият. `supabase/schema.sql` е пълната схема само за нова празна база (отказва да тръгне, ако `orders` съществува). Всяка промяна по live базата = нов файл `supabase/migrations/YYYY-MM-DD_име.sql` (идемпотентен: `if not exists`, `create or replace`, без `drop table`/`truncate`), който се добавя и в края на `schema.sql`. Пуска се ръчно (агентът НЕ изпълнява SQL)
 
 ## Конвенции
 - Цени в БД: `numeric(10,2)` EUR; към Stripe → центове. Формат `formatEUR()`.

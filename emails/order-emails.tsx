@@ -34,7 +34,10 @@ export function OrderConfirmationEmail({ order }: { order: Order }) {
       <Rows rows={delivery(order)} />
       {order.payment_method === "cod" && <P>Ще платите {formatEUR(order.total)} при получаване.</P>}
       {order.payment_method === "stripe" && order.stripe_payment_intent_id && (
-        <P>Платено с карта. Идентификатор на плащането: {order.stripe_payment_intent_id}</P>
+        <P>
+          Платено с карта. Идентификатор на плащането: {order.stripe_payment_intent_id}.{" "}
+          <Link href={`${emailSite}/document/order/${order.id}`}>Документ за регистриране на продажбата</Link>
+        </P>
       )}
       <P>
         Имате право да се откажете от покупката в 14 дни от получаването, без да посочвате причина:{" "}

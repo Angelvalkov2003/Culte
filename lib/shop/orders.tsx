@@ -4,6 +4,7 @@ import { db } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
 import { adminEmail, sendEmail } from "@/lib/email";
 import type { Order, OrderStatus } from "@/lib/types";
+import { issueOrderDocument, safeIssue } from "@/lib/sales/documents";
 import { OrderAdminEmail, OrderConfirmationEmail, OrderShippedEmail, StockIssueEmail } from "@/emails/order-emails";
 
 export async function getOrder(id: string): Promise<Order | null> {
@@ -53,6 +54,8 @@ export async function completeOrderFromSession(session: Stripe.Checkout.Session)
     .maybeSingle();
 
   const order = await getOrder(orderId);
+  // Документ за регистриране на продажбата — при авторизацията на плащането (чл. 52о, ал. 5). Идемпотентно.
+  if (order?.paid_at) await safeIssue(() => issueOrderDocument(order));
   if (changed && order) {
     if (ok) await sendOrderPlacedEmails(order);
     else
@@ -109,6 +112,12 @@ export async function changeOrderStatus(orderId: string, status: OrderStatus, tr
   const { error } = await db().from("orders").update(patch).eq("id", orderId);
   if (error) throw new Error(error.message);
 
+  // Наложен платеж: документът се издава най-късно когато стоката напусне обекта (чл. 25, ал. 3) —
+  // още при „Обработва се“/товарителница, за да се принтира и сложи в пратката.
+  if (order.payment_method === "cod" && ["processing", "shipped", "delivered"].includes(status)) {
+    await issueCodDocument(orderId);
+  }
+
   if (status === "shipped" && order.status !== "shipped") {
     const updated = await getOrder(orderId);
     if (updated)
@@ -118,4 +127,10 @@ export async function changeOrderStatus(orderId: string, status: OrderStatus, tr
         react: <OrderShippedEmail order={updated} />,
       });
   }
+}
+
+/** Документ за продажба при наложен платеж (идемпотентно). */
+export async function issueCodDocument(orderId: string) {
+  const o = await getOrder(orderId);
+  if (o?.payment_method === "cod") await safeIssue(() => issueOrderDocument(o));
 }

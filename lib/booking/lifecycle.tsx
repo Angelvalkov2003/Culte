@@ -5,6 +5,7 @@ import { stripe } from "@/lib/stripe";
 import { adminEmail, sendEmail } from "@/lib/email";
 import { formatLongDate, formatTime } from "@/lib/time";
 import type { Booking } from "@/lib/types";
+import { issueBookingDocument, safeIssue } from "@/lib/sales/documents";
 import { BookingAdminEmail, BookingCancelledEmail, BookingConfirmedEmail } from "@/emails/booking-emails";
 
 export async function getBooking(id: string): Promise<Booking | null> {
@@ -47,6 +48,7 @@ export async function confirmBookingFromSession(session: Stripe.Checkout.Session
   }
 
   const booking = await getBooking(bookingId);
+  if (booking?.deposit_paid) await safeIssue(() => issueBookingDocument(booking));
   if (data && booking) {
     await Promise.all([
       booking.customer_email &&
