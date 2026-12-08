@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHeader, Panel } from "@/components/admin/ui";
 import { formatEUR } from "@/lib/format";
 import { fmt, todaySofia } from "@/lib/time";
@@ -37,7 +38,11 @@ export default async function NapPage({ searchParams }: { searchParams: Promise<
             </a>
           )}
         </form>
-        {missing.length > 0 && <p className="mt-3 text-sm text-danger">Попълнете в Настройки: {missing.join(", ")}.</p>}
+        {missing.length > 0 && (
+          <p className="mt-3 text-sm text-danger">
+            Попълнете в <Link href="/admin/settings" className="underline">Настройки → Търговец</Link>: {missing.join(", ")}. След това тук се появява бутонът за XML.
+          </p>
+        )}
         {!entries.length && <p className="mt-3 text-sm text-espresso-soft">Няма доставени поръчки/услуги с документ за този месец.</p>}
       </Panel>
 

@@ -29,7 +29,12 @@ const schema = z.object({
   company_address: f.text(300),
   company_email: z.union([z.literal(""), z.email("Невалиден имейл на търговеца.")]).default(""),
   vat_registered: f.bool(),
-  nap_eshop_number: z.string().trim().max(10, "Номерът от НАП е до 10 знака.").default(""),
+  // Уникалният номер на е-магазина (напр. RF…), не входящият № на уведомлението (той е с кирилица и 12 знака)
+  nap_eshop_number: z
+    .string()
+    .transform((s) => s.replace(/\s+/g, "").toUpperCase())
+    .pipe(z.string().regex(/^[A-Z0-9]{0,10}$/, "Номерът на е-магазина от НАП е до 10 латински букви/цифри (започва с RF). Входящият № на уведомлението не е този номер."))
+    .default(""),
 });
 
 export const saveSettings = adminAction(schema, async (d) => {

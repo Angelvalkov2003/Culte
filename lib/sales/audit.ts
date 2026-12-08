@@ -5,7 +5,7 @@ import { fmt, sofiaToDate } from "@/lib/time";
 import { round2 } from "@/lib/format";
 import { SITE_URL } from "@/lib/site-url";
 import type { Booking, Order } from "@/lib/types";
-import { bookingLines, orderLines, orderRef, type SaleDocumentRow, type SaleLine } from "@/lib/sales/documents";
+import { bookingLines, docNumber, orderLines, orderRef, type SaleDocumentRow, type SaleLine } from "@/lib/sales/documents";
 
 /**
  * Стандартизиран одиторски файл (чл. 52т, ал. 2 и Приложение № 38 Н-18) — за всеки месец, до 15-о число на следващия.
@@ -106,7 +106,7 @@ export async function buildAuditXml(year: number, month: number): Promise<{ xml:
     out.push(`    <orderenum>`);
     out.push(`      <ord_n>${esc(e.ref)}</ord_n>`);
     out.push(`      <ord_d>${day(e.orderDate)}</ord_d>`);
-    out.push(`      <doc_n>${e.doc.number}</doc_n>`);
+    out.push(`      <doc_n>${docNumber(e.doc.number)}</doc_n>`);
     out.push(`      <doc_date>${day(e.doc.issued_at)}</doc_date>`);
     out.push(`      <art>`);
     for (const l of e.lines) {

@@ -19,3 +19,6 @@ PROMPT.md
 
 .vercel
 .env*
+
+# NAP filing drafts (personal data)
+/НАП_*.pdf
